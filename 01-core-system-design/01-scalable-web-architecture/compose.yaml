@@ -1,17 +1,10 @@
 services:
-  api1:
+  api:
     build:
       context: ./src/ScalableWeb.Api
+      dockerfile: Dockerfile
     environment:
-      INSTANCE_ID: api1
-      ASPNETCORE_HTTP_PORTS: 8080
-
-  api2:
-    build:
-      context: ./src/ScalableWeb.Api
-    environment:
-      INSTANCE_ID: api2
-      ASPNETCORE_HTTP_PORTS: 8080
+      ASPNETCORE_HTTP_PORTS: "8080"
 
   nginx:
     image: nginx:1.28-alpine
@@ -20,5 +13,4 @@ services:
     volumes:
       - ./infrastructure/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
     depends_on:
-      - api1
-      - api2
+      - api
